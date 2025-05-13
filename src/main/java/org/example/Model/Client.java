@@ -1,13 +1,13 @@
 package org.example.Model;
 
 public class Client {
-    private String ID;
+    private int ID;
     private String Name;
     private String Address;
     private String cellPhone;
     private String email;
 
-    public Client(String ID, String name, String address, String cellPhone, String email) {
+    public Client(int ID, String name, String address, String cellPhone, String email) {
         this.ID = ID;
         Name = name;
         Address = address;
@@ -15,11 +15,11 @@ public class Client {
         this.email = email;
     }
 
-    public String getID() {
+    public int getID() {
         return ID;
     }
 
-    public void setID(String ID) {
+    public void setID(int ID) {
         this.ID = ID;
     }
 

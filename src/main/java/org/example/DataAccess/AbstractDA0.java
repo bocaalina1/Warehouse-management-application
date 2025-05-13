@@ -76,6 +76,13 @@ public class AbstractDA0<T> {
         //query.append(" = ?");
         return query.toString();
     }
+    private String createDeleteQuery() {
+        StringBuilder query = new StringBuilder();
+        query.append("DELETE FROM ");
+        query.append(clazz.getSimpleName());
+        query.append(" WHERE id = ?");
+        return query.toString();
+    }
     public List<T> findAll()
     {
         Connection con = null;
@@ -244,6 +251,26 @@ public class AbstractDA0<T> {
         ConnectionFactory.close(con);
     }
     return null;
+    }
+
+    public void delete(int id)
+    {
+        Connection con = null;
+        PreparedStatement ps = null;
+        String deleteQuery = createDeleteQuery();
+        try{
+            con = ConnectionFactory.getConnection();
+            ps = con.prepareStatement(deleteQuery);
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        finally
+        {
+            ConnectionFactory.close(ps);
+            ConnectionFactory.close(con);
+        }
     }
 }
 
