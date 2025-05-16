@@ -1,6 +1,9 @@
 package org.example;
 
+import org.example.BusinessLogic.ClientBLL;
 import org.example.Connection.ConnectionFactory;
+import org.example.DataAccess.ClientDAO;
+import org.example.GUI.ClientView;
 import org.example.GUI.View;
 
 import java.sql.Connection;
@@ -25,7 +28,11 @@ public class Main {
 //        } catch (SQLException e) {
 //            e.printStackTrace();
 //        }
-      View view = new View();
+//      View view = new View();
+//      view.setVisible(true);
+      ClientDAO clientDAO = new ClientDAO();
+      ClientBLL clientBLL = new ClientBLL(clientDAO);
+      ClientView view = new ClientView(clientBLL);
       view.setVisible(true);
     }
 
