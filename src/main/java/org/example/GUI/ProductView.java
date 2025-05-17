@@ -59,6 +59,7 @@ public class ProductView extends JPanel{
         buttonPanel.add(addButton);
         buttonPanel.add(editButton);
         buttonPanel.add(deleteButton);
+        buttonPanel.add(saveButton);
 
         add(buttonPanel, BorderLayout.SOUTH);
 
@@ -74,7 +75,7 @@ public class ProductView extends JPanel{
         add(inputPanel, BorderLayout.NORTH);
 
     }
-    private void refreshTable() {
+    public void refreshTable() {
         tableModel.setRowCount(0);
         Object[] rowData = Utils.getTableData("Product","assigment");
         for(Object row : rowData) {
@@ -92,5 +93,73 @@ public class ProductView extends JPanel{
 
     public JButton getDeleteButton() {
         return deleteButton;
+    }
+
+    public JTable getProductTable() {
+        return productTable;
+    }
+
+    public void setProductTable(JTable productTable) {
+        this.productTable = productTable;
+    }
+
+    public DefaultTableModel getTableModel() {
+        return tableModel;
+    }
+
+    public void setTableModel(DefaultTableModel tableModel) {
+        this.tableModel = tableModel;
+    }
+
+    public JTextField getProductNameField() {
+        return productNameField;
+    }
+
+    public void setProductNameField(JTextField productNameField) {
+        this.productNameField = productNameField;
+    }
+
+    public JTextField getProductPriceField() {
+        return productPriceField;
+    }
+
+    public void setProductPriceField(JTextField productPriceField) {
+        this.productPriceField = productPriceField;
+    }
+
+    public JTextField getCuantityField() {
+        return cuantityField;
+    }
+
+    public void setCuantityField(JTextField cuantityField) {
+        this.cuantityField = cuantityField;
+    }
+
+    public JTextField getId() {
+        return id;
+    }
+
+    public void setId(JTextField id) {
+        this.id = id;
+    }
+
+    public void setAddButton(JButton addButton) {
+        this.addButton = addButton;
+    }
+
+    public void setEditButton(JButton editButton) {
+        this.editButton = editButton;
+    }
+
+    public void setDeleteButton(JButton deleteButton) {
+        this.deleteButton = deleteButton;
+    }
+
+    public JButton getSaveButton() {
+        return saveButton;
+    }
+
+    public void setSaveButton(JButton saveButton) {
+        this.saveButton = saveButton;
     }
 }

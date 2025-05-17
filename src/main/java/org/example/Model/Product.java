@@ -1,24 +1,25 @@
 package org.example.Model;
 
 public class Product {
-    private int productID;
+    private int idProduct;
     private String productName;
-    private int productPrice;
+    private float productPrice;
     private int cuantity;
 
-    public Product(int productID, String productName, int productPrice, int cuantity) {
-        this.productID = productID;
+    public Product() {}
+    public Product(int productID, String productName, float productPrice, int cuantity) {
+        this.idProduct = productID;
         this.productName = productName;
         this.productPrice = productPrice;
         this.cuantity = cuantity;
     }
 
-    public int getProductID() {
-        return productID;
+    public int getIdProduct() {
+        return idProduct;
     }
 
-    public void setProductID(int productID) {
-        this.productID = productID;
+    public void setIdProduct(int idProduct) {
+        this.idProduct = idProduct;
     }
 
     public String getProductName() {
@@ -29,7 +30,7 @@ public class Product {
         this.productName = productName;
     }
 
-    public int getProductPrice() {
+    public float getProductPrice() {
         return productPrice;
     }
 
@@ -43,5 +44,18 @@ public class Product {
 
     public void setCuantity(int cuantity) {
         this.cuantity = cuantity;
+    }
+
+    public void setProductPrice(float productPrice) {
+        this.productPrice = productPrice;
+    }
+
+    @Override
+    public String toString() {
+        return "id=" + idProduct +
+                ", Name='" + productName + '\'' +
+                ", Price=" + productPrice +
+                ", cuantity=" + cuantity +
+                '}';
     }
 }

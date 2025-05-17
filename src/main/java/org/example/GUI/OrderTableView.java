@@ -34,7 +34,7 @@ public class OrderTableView extends JPanel {
         add(buttonPanel, BorderLayout.SOUTH);
 
     }
-    private void refreshTable() {
+    public void refreshTable() {
         tableModel.setRowCount(0);
         Object[] rowData = Utils.getTableData("OrderTable","assigment");
         for (Object rowDatum : rowData) {

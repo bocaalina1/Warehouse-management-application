@@ -12,8 +12,8 @@ public class ClientBLL {
 
         this.clientDAO = clientDAO;
     }
-    public void deleteClient(Client client) {
-        clientDAO.delete(client.getID());
+    public boolean deleteClient(int id) {
+       return clientDAO.delete(id);
     }
     public void addNewClient(Client client) {
        clientDAO.insert(client);

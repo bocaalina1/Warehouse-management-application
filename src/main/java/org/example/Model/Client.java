@@ -1,28 +1,20 @@
 package org.example.Model;
 
 public class Client {
-    private int ID;
+    private int idClient;
     private String Name;
     private String Address;
     private String cellPhone;
     private String email;
 
+    public Client() {}
     public Client(int ID, String name, String address, String cellPhone, String email) {
-        this.ID = ID;
+        this.idClient = ID;
         Name = name;
         Address = address;
         this.cellPhone = cellPhone;
         this.email = email;
     }
-
-    public int getID() {
-        return ID;
-    }
-
-    public void setID(int ID) {
-        this.ID = ID;
-    }
-
     public String getName() {
         return Name;
     }
@@ -53,5 +45,23 @@ public class Client {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public int getIdClient() {
+        return idClient;
+    }
+
+    public void setIdClient(int idClient) {
+        this.idClient = idClient;
+    }
+
+    @Override
+    public String toString() {
+        return "id=" + idClient +
+                ", Name='" + Name + '\'' +
+                ", Address='" + Address + '\'' +
+                ", cellPhone='" + cellPhone + '\'' +
+                ", email='" + email + '\'' +
+                '}';
     }
 }

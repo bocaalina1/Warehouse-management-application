@@ -13,6 +13,7 @@ public class AddOrderDialog extends JDialog {
     private JComboBox<Client> clientCombo;
     private JComboBox<Product>  productCombo;
     private JTextField quantity;
+    private JTextField idO;
     private JButton okButton;
     private JButton cancelButton;
     private ClientBLL clientBll;
@@ -38,12 +39,15 @@ public class AddOrderDialog extends JDialog {
                 (clients.toArray(new Client[clients.size()]));
         productCombo = new JComboBox<>(products.toArray(new Product[products.size()]));
         quantity = new JTextField(10);
+        idO = new JTextField(10);
         okButton = new JButton("OK");
         cancelButton = new JButton("Cancel");
 
     }
     private void layoutComponents() {
-        setLayout(new GridLayout(4,2,10,10));
+        setLayout(new GridLayout(5,2,10,10));
+        add(new JLabel("Id order:"));
+        add(idO);
         add(new JLabel("Client "));
         add(clientCombo);
         add(new JLabel("Product "));
@@ -52,5 +56,69 @@ public class AddOrderDialog extends JDialog {
         add(quantity);
         add(okButton);
         add(cancelButton);
+    }
+
+    public JComboBox<Client> getClientCombo() {
+        return clientCombo;
+    }
+
+    public void setClientCombo(JComboBox<Client> clientCombo) {
+        this.clientCombo = clientCombo;
+    }
+
+    public JComboBox<Product> getProductCombo() {
+        return productCombo;
+    }
+
+    public void setProductCombo(JComboBox<Product> productCombo) {
+        this.productCombo = productCombo;
+    }
+
+    public JTextField getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(JTextField quantity) {
+        this.quantity = quantity;
+    }
+
+    public JButton getOkButton() {
+        return okButton;
+    }
+
+    public void setOkButton(JButton okButton) {
+        this.okButton = okButton;
+    }
+
+    public JButton getCancelButton() {
+        return cancelButton;
+    }
+
+    public void setCancelButton(JButton cancelButton) {
+        this.cancelButton = cancelButton;
+    }
+
+    public ClientBLL getClientBll() {
+        return clientBll;
+    }
+
+    public void setClientBll(ClientBLL clientBll) {
+        this.clientBll = clientBll;
+    }
+
+    public ProductBLL getProductBll() {
+        return productBll;
+    }
+
+    public void setProductBll(ProductBLL productBll) {
+        this.productBll = productBll;
+    }
+
+    public JTextField getIdO() {
+        return idO;
+    }
+
+    public void setIdO(JTextField idO) {
+        this.idO = idO;
     }
 }

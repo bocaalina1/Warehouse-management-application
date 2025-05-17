@@ -21,17 +21,24 @@ public class AbstractDA0<T> {
     @SuppressWarnings("unchecked")
     public AbstractDA0() {
         this.clazz = (Class<T>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[0];
-
     }
+
     private String createSelectQuery(String field) {
         StringBuilder query = new StringBuilder();
         query.append("SELECT ");
         query.append(" * ");
         query.append("FROM ");
         query.append(clazz.getSimpleName());
+
+        if(field.equals("id"))
+        {
+            field = getPrimaryKeyFieldName();
+        }
+
         query.append(" WHERE "+field +" =?");
         return query.toString();
     }
+
     private String createInsertQuery() {
         StringBuilder query = new StringBuilder();
         query.append("INSERT INTO ");
@@ -56,33 +63,56 @@ public class AbstractDA0<T> {
         query.append(") ");
         return query.toString();
     }
+
+    private String getPrimaryKeyFieldName() {
+        if(clazz.getSimpleName().equals("Client")) {
+            return "idClient";
+        } else if(clazz.getSimpleName().equals("Product")) {
+            return "idProduct";
+        } else if(clazz.getSimpleName().equals("OrderTable")) {
+            return "idO";
+        } else {
+            return "id";
+        }
+    }
+
     private String createUpdateQuery() {
         StringBuilder query = new StringBuilder();
         query.append("UPDATE ");
         query.append(clazz.getSimpleName());
         query.append(" SET ");
+
         Field[] fields = clazz.getDeclaredFields();
         boolean first = true;
+        String primaryKeyFieldName = getPrimaryKeyFieldName();
 
-        for(Field f : fields) {
-            if(f.getName().equalsIgnoreCase("id")) continue;
-            if(!first) query.append(",");
-            query.append(f.getName()).append("=?");
+        for (Field field : fields) {
+            field.setAccessible(true);
+            String fieldName = field.getName();
+
+            if (fieldName.equals(primaryKeyFieldName)) {
+                continue;
+            }
+
+            if (!first) {
+                query.append(", ");
+            }
+            query.append(fieldName).append(" = ?");
             first = false;
         }
 
-        query.append(" WHERE id = ?");
-        //query.append(clazz.getSimpleName());
-        //query.append(" = ?");
+        query.append(" WHERE ").append(primaryKeyFieldName).append(" = ?");
         return query.toString();
     }
     private String createDeleteQuery() {
         StringBuilder query = new StringBuilder();
         query.append("DELETE FROM ");
         query.append(clazz.getSimpleName());
-        query.append(" WHERE id = ?");
+        query.append(" WHERE ").append(getPrimaryKeyFieldName()).append(" = ?");
+
         return query.toString();
     }
+
     public List<T> findAll()
     {
         Connection con = null;
@@ -104,6 +134,7 @@ public class AbstractDA0<T> {
         }
         return null;
     }
+
     public T findById(int id) {
         Connection conn = null;
         PreparedStatement statement = null;
@@ -115,8 +146,11 @@ public class AbstractDA0<T> {
             statement.setInt(1, id);
             rs = statement.executeQuery();
 
-            return createObjects(rs).get(0);
-
+            List<T> results = createObjects(rs);
+            if (results != null && !results.isEmpty()) {
+                return results.get(0);
+            }
+            return null;
         }catch (SQLException ex) {
             LOGGER.log(Level.WARNING, clazz.getName() + "DAO: findById", ex.getMessage());
         }
@@ -128,6 +162,7 @@ public class AbstractDA0<T> {
         }
         return null;
     }
+
     private List<T> createObjects(ResultSet resultSet)
     {
         List<T> list = new ArrayList<T>();
@@ -174,7 +209,6 @@ public class AbstractDA0<T> {
             e.printStackTrace();
         }
         return list;
-
     }
 
     public T insert(T t){
@@ -209,51 +243,50 @@ public class AbstractDA0<T> {
             ConnectionFactory.close(ps);
             ConnectionFactory.close(con);
         }
-       return null;
+        return null;
     }
-    public T update(T t){
-    Connection con = null;
-    PreparedStatement ps = null;
-    try
-    {
-        String updateQuery = createUpdateQuery();
-        con = ConnectionFactory.getConnection();
-        ps = con.prepareStatement(updateQuery);
-        Field[] fields = clazz.getDeclaredFields();
-        int idx = 1;
-        Object idValue = null;
-        for(int i=0;i<fields.length;i++) {
-            fields[i].setAccessible(true);
-            Object value = fields[i].get(t);
-            if (!fields[i].getName().equalsIgnoreCase("id")) {
-                ps.setObject(idx++, value);
-            } else {
-                idValue = value;
+
+    public T update(T t) {
+        Connection con = null;
+        PreparedStatement ps = null;
+        try {
+            String updateQuery = createUpdateQuery();
+            con = ConnectionFactory.getConnection();
+            ps = con.prepareStatement(updateQuery);
+
+            Field[] fields = clazz.getDeclaredFields();
+            String primaryKeyFieldName = getPrimaryKeyFieldName();
+            Object primaryKeyValue = null;
+            int paramIndex = 1;
+
+            // Set all non-PK fields
+            for (Field f : fields) {
+                f.setAccessible(true);
+                if (!f.getName().equals(primaryKeyFieldName)) {
+                    ps.setObject(paramIndex++, f.get(t));
+                } else {
+                    primaryKeyValue = f.get(t);
+                }
             }
+
+            // Set PK as last parameter
+            if (primaryKeyValue != null) {
+                ps.setObject(paramIndex, primaryKeyValue);
+                int rowsAffected = ps.executeUpdate();
+                return rowsAffected > 0 ? t : null;
+            } else {
+                throw new SQLException("Primary key field '" + primaryKeyFieldName + "' not found or value is null");
+            }
+
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Update failed for " + clazz.getSimpleName(), e);
+            return null;
+        } finally {
+            ConnectionFactory.close(ps);
+            ConnectionFactory.close(con);
         }
-            ps.setObject(idx, idValue);
-            ps.executeUpdate();
-            return t;
-
-    }catch (IllegalAccessException e)
-    {
-        e.printStackTrace();
-    }catch (SecurityException e)
-    {
-        e.printStackTrace();
     }
-    catch (SQLException e)
-    {
-        e.printStackTrace();
-    }
-    finally{
-        ConnectionFactory.close(ps);
-        ConnectionFactory.close(con);
-    }
-    return null;
-    }
-
-    public void delete(int id)
+    public boolean delete(int id)
     {
         Connection con = null;
         PreparedStatement ps = null;
@@ -264,13 +297,15 @@ public class AbstractDA0<T> {
             ps.setInt(1, id);
             ps.executeUpdate();
         }catch(SQLException e){
+            LOGGER.log(Level.SEVERE, "Error deleting " + clazz.getSimpleName() + " with id: " + id, e);
             e.printStackTrace();
+            return false;
         }
         finally
         {
             ConnectionFactory.close(ps);
             ConnectionFactory.close(con);
         }
+        return true;
     }
 }
-

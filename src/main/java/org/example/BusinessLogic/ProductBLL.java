@@ -16,8 +16,8 @@ public class ProductBLL {
     public void updateProduct(Product product) {
         productDAO.update(product);
     }
-    public void deleteProduct(Product product) {
-        productDAO.delete(product.getProductID());
+    public boolean deleteProduct(int id) {
+        return productDAO.delete(id);
     }
     public List<Product> getAllProducts() {
         return productDAO.findAll();

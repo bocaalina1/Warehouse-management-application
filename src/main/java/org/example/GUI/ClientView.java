@@ -79,7 +79,7 @@ public class ClientView extends JPanel{
 
     }
 
-    private void refreshTable() {
+    public void refreshTable() {
     tableModel.setRowCount(0);
     Object[] rowData = Utils.getTableData("Client", "assigment");
         for (Object rowDatum : rowData) {
@@ -138,4 +138,9 @@ public class ClientView extends JPanel{
     public JTextField getIdField() {
         return idField;
     }
+
+    public JTable getClientTable() {
+        return clientTable;
+    }
+
 }
