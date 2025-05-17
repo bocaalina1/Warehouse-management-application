@@ -7,8 +7,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-public class ClientView extends JFrame {
-    private ClientBLL clientBLL;
+public class ClientView extends JPanel{
+    //private ClientBLL clientBLL;
     private JTable clientTable;
     private DefaultTableModel tableModel;
 
@@ -23,13 +23,9 @@ public class ClientView extends JFrame {
     private JButton deleteButton;
     private JButton saveButton;
 
-    public ClientView(ClientBLL clientBLL) {
-        this.clientBLL = clientBLL;
-        setTitle("Client");
-        setSize(500, 500);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-
+    public ClientView() {
+        //this.clientBLL = clientBLL;
+        setSize(800, 600);
         initComponents();
         layoutComponents();
         refreshTable();
@@ -89,5 +85,57 @@ public class ClientView extends JFrame {
         for (Object rowDatum : rowData) {
             tableModel.addRow((Object[]) rowDatum);
         }
+    }
+
+    public JButton getSaveButton() {
+        return saveButton;
+    }
+
+    public void setSaveButton(JButton saveButton) {
+        this.saveButton = saveButton;
+    }
+
+    public JButton getEditButton() {
+        return editButton;
+    }
+
+    public void setEditButton(JButton editButton) {
+        this.editButton = editButton;
+    }
+
+    public JButton getDeleteButton() {
+        return deleteButton;
+    }
+
+    public void setDeleteButton(JButton deleteButton) {
+        this.deleteButton = deleteButton;
+    }
+
+    public JButton getAddButton() {
+        return addButton;
+    }
+
+    public void setAddButton(JButton addButton) {
+        this.addButton = addButton;
+    }
+
+    public JTextField getAddressField() {
+        return addressField;
+    }
+
+    public JTextField getPhoneField() {
+        return phoneField;
+    }
+
+    public JTextField getMailField() {
+        return mailField;
+    }
+
+    public JTextField getNameField() {
+        return nameField;
+    }
+
+    public JTextField getIdField() {
+        return idField;
     }
 }

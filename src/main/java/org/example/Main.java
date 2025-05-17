@@ -1,15 +1,10 @@
 package org.example;
 
 import org.example.BusinessLogic.ClientBLL;
-import org.example.Connection.ConnectionFactory;
+import org.example.BusinessLogic.ProductBLL;
 import org.example.DataAccess.ClientDAO;
-import org.example.GUI.ClientView;
-import org.example.GUI.View;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import org.example.DataAccess.ProductDAO;
+import org.example.GUI.*;
 
 public class Main {
   public static void main(String[] args) {
@@ -32,8 +27,13 @@ public class Main {
 //      view.setVisible(true);
       ClientDAO clientDAO = new ClientDAO();
       ClientBLL clientBLL = new ClientBLL(clientDAO);
-      ClientView view = new ClientView(clientBLL);
-      view.setVisible(true);
+      ProductDAO productDAO = new ProductDAO();
+      ProductBLL productBLL = new ProductBLL(productDAO);
+
+    View view = new View();
+    Controller controller = new Controller(view);
+    view.setVisible(true);
     }
+
 
 }

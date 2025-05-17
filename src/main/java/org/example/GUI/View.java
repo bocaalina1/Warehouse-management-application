@@ -8,12 +8,13 @@ public class View extends JFrame {
     private JMenu ClientMenu;
     private JMenu ProductMenu;
     private JMenu OrderMenu;
+
     private JMenuItem viewClient;
     private JMenuItem viewProduct;
     private JMenuItem viewOrder;
-    private JPanel clientPanel;
-    private JPanel productPanel;
-    private JPanel orderPanel;
+
+
+    private JPanel contentPanel;
 
     public View() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -23,24 +24,33 @@ public class View extends JFrame {
         setLayout(new BorderLayout());
 
         menuBar = new JMenuBar();
+
         ClientMenu = new JMenu("Client");
         ProductMenu = new JMenu("Product");
         OrderMenu = new JMenu("Order");
         viewClient = new JMenuItem("View client");
         viewProduct = new JMenuItem("View product");
         viewOrder = new JMenuItem("View order");
+
         ClientMenu.add(viewClient);
         ProductMenu.add(viewProduct);
         OrderMenu.add(viewOrder);
+
         menuBar.add(ClientMenu);
         menuBar.add(ProductMenu);
         menuBar.add(OrderMenu);
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new BorderLayout());
-        panel.add(BorderLayout.NORTH, menuBar);
+        setJMenuBar(menuBar);
 
-        add(panel, BorderLayout.CENTER);
+        contentPanel = new JPanel();
+        contentPanel.setLayout(new BorderLayout());
+        add(contentPanel, BorderLayout.CENTER);
+    }
+    public void setContentPanel(JPanel panel) {
+        contentPanel.removeAll();
+        contentPanel.add(panel, BorderLayout.CENTER);
+        contentPanel.revalidate();
+        contentPanel.repaint();
     }
 
     public void setMenuBar(JMenuBar menuBar) {
@@ -95,27 +105,4 @@ public class View extends JFrame {
         this.viewOrder = viewOrder;
     }
 
-    public JPanel getProductPanel() {
-        return productPanel;
-    }
-
-    public void setProductPanel(JPanel productPanel) {
-        this.productPanel = productPanel;
-    }
-
-    public JPanel getOrderPanel() {
-        return orderPanel;
-    }
-
-    public void setOrderPanel(JPanel orderPanel) {
-        this.orderPanel = orderPanel;
-    }
-
-    public JPanel getClientPanel() {
-        return clientPanel;
-    }
-
-    public void setClientPanel(JPanel clientPanel) {
-        this.clientPanel = clientPanel;
-    }
 }
