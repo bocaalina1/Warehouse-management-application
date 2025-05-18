@@ -1,5 +1,6 @@
 package org.example.GUI;
 
+import org.example.BusinessLogic.BillBLL;
 import org.example.BusinessLogic.ClientBLL;
 import org.example.BusinessLogic.ProductBLL;
 import org.example.Model.Client;
@@ -18,11 +19,13 @@ public class AddOrderDialog extends JDialog {
     private JButton cancelButton;
     private ClientBLL clientBll;
     private ProductBLL productBll;
+    private BillBLL billBll;
 
-    public AddOrderDialog(Frame frame, ClientBLL clientBll, ProductBLL productBll) {
+    public AddOrderDialog(Frame frame, ClientBLL clientBll, ProductBLL productBll, BillBLL billBll) {
         super(frame,"Add new Order", true);
         this.clientBll = clientBll;
         this.productBll = productBll;
+        this.billBll = billBll;
 
         setSize(400,300);
         setLocationRelativeTo(null);

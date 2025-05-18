@@ -2,6 +2,7 @@ package org.example.GUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class View extends JFrame {
     private JMenuBar menuBar ;
@@ -12,6 +13,7 @@ public class View extends JFrame {
     private JMenuItem viewClient;
     private JMenuItem viewProduct;
     private JMenuItem viewOrder;
+    private JMenuItem viewBills;
 
 
     private JPanel contentPanel;
@@ -31,10 +33,12 @@ public class View extends JFrame {
         viewClient = new JMenuItem("View client");
         viewProduct = new JMenuItem("View product");
         viewOrder = new JMenuItem("View order");
+        viewBills = new JMenuItem("View bills");
 
         ClientMenu.add(viewClient);
         ProductMenu.add(viewProduct);
         OrderMenu.add(viewOrder);
+        OrderMenu.add(viewBills);
 
         menuBar.add(ClientMenu);
         menuBar.add(ProductMenu);
@@ -105,4 +109,11 @@ public class View extends JFrame {
         this.viewOrder = viewOrder;
     }
 
+    public JMenuItem getViewBills() {
+        return viewBills;
+    }
+
+    public void setViewBills(JMenuItem viewBills) {
+        this.viewBills = viewBills;
+    }
 }

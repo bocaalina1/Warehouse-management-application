@@ -1,11 +1,14 @@
 package org.example.GUI;
 
+import org.example.BusinessLogic.BillBLL;
 import org.example.BusinessLogic.ClientBLL;
 import org.example.BusinessLogic.OrderTableBLL;
 import org.example.BusinessLogic.ProductBLL;
+import org.example.DataAccess.BillDAO;
 import org.example.DataAccess.ClientDAO;
 import org.example.DataAccess.OrderDAO;
 import org.example.DataAccess.ProductDAO;
+import org.example.Model.Bill;
 import org.example.Model.Client;
 import org.example.Model.OrderTable;
 import org.example.Model.Product;
@@ -19,19 +22,24 @@ public class Controller {
     private ProductView productView;
     private OrderTableView orderTableView;
     private AddOrderDialog addOrderDialog;
+    private BillView billView;
 
     private ProductBLL productBLL;
     private ClientBLL clientBLL;
     private OrderTableBLL orderTableBLL;
+    private BillBLL billBLL;
+
     public Controller(View view) {
         this.view = view;
         this.productBLL = new ProductBLL(new ProductDAO());
         this.clientBLL = new ClientBLL(new ClientDAO());
         this.orderTableBLL = new OrderTableBLL(new OrderDAO());
+        this.billBLL = new BillBLL(new BillDAO());
 
         view.getViewClient().addActionListener((e -> openClientListTable()));
         view.getViewProduct().addActionListener((e -> openProductViewTable()));
         view.getViewOrder().addActionListener(e -> openOrderViewTable());
+        view.getViewBills().addActionListener(e-> openBillList());
     }
     private void openClientListTable() {
         this.clientView = new ClientView();
@@ -289,7 +297,7 @@ public class Controller {
         }
     }
     private void helperAddOrder() {
-        AddOrderDialog dialog = new AddOrderDialog(view, clientBLL, productBLL);
+        AddOrderDialog dialog = new AddOrderDialog(view, clientBLL, productBLL,billBLL);
         dialog.getOkButton().addActionListener(e -> {
             try {
                 String id = dialog.getIdO().getText().trim();
@@ -318,6 +326,8 @@ public class Controller {
                 OrderTable newOrder = new OrderTable(id0rde, selectedClient.getIdClient(), selectedProduct.getIdProduct(), quantity);
                 orderTableBLL.addOrder(newOrder);
 
+                Bill bill = new Bill(id0rde,selectedClient.getName(), selectedProduct.getProductName(), quantity, selectedProduct.getProductPrice() * quantity);
+                billBLL.addNewBill(bill); //cand generez o noua comanda generez si un nou bill.
 
                 selectedProduct.setCuantity(selectedProduct.getCuantity() - quantity);
                 productBLL.updateProduct(selectedProduct);
@@ -343,6 +353,20 @@ public class Controller {
         orderTableView.refreshTable();
     }
 
+    private void openBillList()
+    {
+        this.billView = new BillView();
+        view.setContentPanel(billView);
+
+        billView.getDownloadButton().addActionListener(e -> helperDonwload());
+        billView.getDownloadAllButton().addActionListener(e -> helperDownloadAll());
+    }
+    private void helperDonwload(){
+
+    }
+    private void helperDownloadAll(){
+
+    }
 }
 
 
