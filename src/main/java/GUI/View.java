@@ -2,16 +2,15 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 
 /**
  * The main view Frame
  */
 public class View extends JFrame {
     private JMenuBar menuBar ;
-    private JMenu ClientMenu;
-    private JMenu ProductMenu;
-    private JMenu OrderMenu;
+    private JMenu clientMenu;
+    private JMenu productMenu;
+    private JMenu orderMenu;
 
     private JMenuItem viewClient;
     private JMenuItem viewProduct;
@@ -33,22 +32,22 @@ public class View extends JFrame {
 
         menuBar = new JMenuBar();
 
-        ClientMenu = new JMenu("Client");
-        ProductMenu = new JMenu("Product");
-        OrderMenu = new JMenu("Order");
+        clientMenu = new JMenu("Client");
+        productMenu = new JMenu("Product");
+        orderMenu = new JMenu("Order");
         viewClient = new JMenuItem("View client");
         viewProduct = new JMenuItem("View product");
         viewOrder = new JMenuItem("View order");
         viewBills = new JMenuItem("View bills");
 
-        ClientMenu.add(viewClient);
-        ProductMenu.add(viewProduct);
-        OrderMenu.add(viewOrder);
-        OrderMenu.add(viewBills);
+        clientMenu.add(viewClient);
+        productMenu.add(viewProduct);
+        orderMenu.add(viewOrder);
+        orderMenu.add(viewBills);
 
-        menuBar.add(ClientMenu);
-        menuBar.add(ProductMenu);
-        menuBar.add(OrderMenu);
+        menuBar.add(clientMenu);
+        menuBar.add(productMenu);
+        menuBar.add(orderMenu);
 
         setJMenuBar(menuBar);
 
@@ -73,27 +72,27 @@ public class View extends JFrame {
     }
 
     public JMenu getClientMenu() {
-        return ClientMenu;
+        return clientMenu;
     }
 
     public void setClientMenu(JMenu clientMenu) {
-        ClientMenu = clientMenu;
+        this.clientMenu = clientMenu;
     }
 
     public JMenu getProductMenu() {
-        return ProductMenu;
+        return productMenu;
     }
 
     public void setProductMenu(JMenu productMenu) {
-        ProductMenu = productMenu;
+        this.productMenu = productMenu;
     }
 
     public JMenu getOrderMenu() {
-        return OrderMenu;
+        return orderMenu;
     }
 
     public void setOrderMenu(JMenu orderMenu) {
-        OrderMenu = orderMenu;
+        this.orderMenu = orderMenu;
     }
 
     public JMenuItem getViewClient() {

@@ -5,8 +5,8 @@ package Model;
  */
 public class Client {
     private int idClient;
-    private String Name;
-    private String Address;
+    private String name;
+    private String address;
     private String cellPhone;
     private String email;
 
@@ -25,25 +25,25 @@ public class Client {
      */
     public Client(int ID, String name, String address, String cellPhone, String email) {
         this.idClient = ID;
-        Name = name;
-        Address = address;
+        this.name = name;
+        this.address = address;
         this.cellPhone = cellPhone;
         this.email = email;
     }
     public String getName() {
-        return Name;
+        return name;
     }
 
     public void setName(String name) {
-        Name = name;
+        this.name = name;
     }
 
     public String getAddress() {
-        return Address;
+        return address;
     }
 
     public void setAddress(String address) {
-        Address = address;
+        this.address = address;
     }
 
     public String getCellPhone() {
@@ -73,8 +73,8 @@ public class Client {
     @Override
     public String toString() {
         return "id=" + idClient +
-                ", Name='" + Name + '\'' +
-                ", Address='" + Address + '\'' +
+                ", Name='" + name + '\'' +
+                ", Address='" + address + '\'' +
                 ", cellPhone='" + cellPhone + '\'' +
                 ", email='" + email + '\'' +
                 '}';
