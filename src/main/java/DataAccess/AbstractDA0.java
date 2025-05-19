@@ -273,26 +273,21 @@ public class AbstractDA0<T> {
     public T insert(T t){
         Connection con = null;
         PreparedStatement ps = null;
-
         try{
             String insertQuery = createInsertQuery();
             con = ConnectionFactory.getConnection();
             ps = con.prepareStatement(insertQuery);
             Field[] fields = clazz.getDeclaredFields();
-            PreparedStatement finalPs = ps;
-            IntStream.range(0, fields.length)
-                            .forEach(i->
-                            {
-                                try{
-                                    fields[i].setAccessible(true);
-                                    finalPs.setObject(i+1, fields[i].get(t));
-                                }catch (IllegalAccessException | SQLException e)
-                                {
-                                    throw new RuntimeException("Error setting field valeu", e);
-                                }
-                            });
+            for(int i=0;i<fields.length;i++)
+            {
+                fields[i].setAccessible(true);
+                ps.setObject(i+1, fields[i].get(t));
+            }
             ps.executeUpdate();
             return t;
+        }catch (IllegalAccessException e)
+        {
+            e.printStackTrace();
         }catch (SecurityException e)
         {
             e.printStackTrace();
@@ -308,7 +303,6 @@ public class AbstractDA0<T> {
         }
         return null;
     }
-
     /**
      * Updates an existing entity in the db
      * @param t
