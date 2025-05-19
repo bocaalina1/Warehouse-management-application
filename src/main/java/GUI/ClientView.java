@@ -1,6 +1,8 @@
 package GUI;
 
-import DataAccess.Utils;
+import DataAccess.ClientDAO;
+import Model.Client;
+import java.util.List;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -13,7 +15,7 @@ import java.util.Arrays;
  * that the client table and specific operations can be done
  */
 public class ClientView extends JPanel{
-    //private ClientBLL clientBLL;
+    private ClientDAO clientDAO;
     private JTable clientTable;
     private DefaultTableModel tableModel;
 
@@ -31,8 +33,8 @@ public class ClientView extends JPanel{
     /**
      * Constructor
      */
-    public ClientView() {
-        //this.clientBLL = clientBLL;
+    public ClientView(ClientDAO client) {
+        this.clientDAO = client;
         setSize(800, 600);
         initComponents();
         layoutComponents();
@@ -43,7 +45,7 @@ public class ClientView extends JPanel{
      * Intialize the panel component
      */
     private void initComponents() {
-        String[] columnNames = Utils.getTableHeaders("Client", "assigment");
+        String[] columnNames = clientDAO.getHeaders();
         tableModel = new DefaultTableModel(columnNames, 0);
         clientTable = new JTable(tableModel);
 
@@ -100,9 +102,9 @@ public class ClientView extends JPanel{
      */
     public void refreshTable() {
     tableModel.setRowCount(0);
-    Object[] rowData = Utils.getTableData("Client", "assigment");
+    List<Client> list = clientDAO.findAll();
+    Object[][] rowData = clientDAO.getTableData(list);
         Arrays.stream(rowData)
-                .map(row -> (Object[])row)
                 .forEach(tableModel::addRow);
     }
 

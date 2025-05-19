@@ -1,16 +1,19 @@
 package GUI;
 
+import DataAccess.ProductDAO;
 import DataAccess.Utils;
+import Model.Product;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.Arrays;
-
+import java.util.List;
 /**
  * Represents the panel for products
  */
 public class ProductView extends JPanel{
+    private ProductDAO productDAO;
     private JTable productTable;
     private DefaultTableModel tableModel;
 
@@ -27,7 +30,8 @@ public class ProductView extends JPanel{
     /**
      * constructor
      */
-    public ProductView() {
+    public ProductView(ProductDAO productDAO) {
+        this.productDAO = productDAO;
         setSize(500, 500);
         initComponents();
         layoutComponents();
@@ -38,7 +42,7 @@ public class ProductView extends JPanel{
      * inits components
      */
     private void initComponents() {
-        String[] columnNames = Utils.getTableHeaders("Product","assigment");
+        String[] columnNames = productDAO.getHeaders();
         tableModel = new DefaultTableModel(columnNames, 0);
         productTable = new JTable(tableModel);
 
@@ -91,9 +95,9 @@ public class ProductView extends JPanel{
      */
     public void refreshTable() {
         tableModel.setRowCount(0);
-        Object[] rowData = Utils.getTableData("Product","assigment");
+        List<Product> productList = productDAO.findAll();
+        Object[][] rowData = productDAO.getTableData(productList);
         Arrays.stream(rowData)
-                .map(row -> (Object[])row)
                 .forEach(tableModel::addRow);
     }
 

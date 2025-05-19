@@ -1,6 +1,8 @@
 package GUI;
 
-import DataAccess.Utils;
+import DataAccess.OrderDAO;
+import java.util.List;
+import Model.OrderTable;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -11,6 +13,7 @@ import java.util.Arrays;
  * this class creates the panel for orders
  */
 public class OrderTableView extends JPanel {
+    private OrderDAO dao;
     private JTable orderTable;
     private DefaultTableModel tableModel;
     private JButton addOrderButton;
@@ -18,7 +21,8 @@ public class OrderTableView extends JPanel {
     /**
      * contructor
      */
-    public OrderTableView() {
+    public OrderTableView(OrderDAO dao) {
+        this.dao = dao;
         setSize(800, 600);
         initComponents();
         layoutComponents();
@@ -29,7 +33,7 @@ public class OrderTableView extends JPanel {
      * inits components
      */
     private void initComponents() {
-        String[] columnNames = Utils.getTableHeaders("OrderTable","assigment");
+        String[] columnNames = dao.getHeaders();
         tableModel = new DefaultTableModel(columnNames, 0);
         orderTable = new JTable(tableModel);
 
@@ -55,12 +59,11 @@ public class OrderTableView extends JPanel {
      */
     public void refreshTable() {
         tableModel.setRowCount(0);
-        Object[] rowData = Utils.getTableData("OrderTable","assigment");
+        List<OrderTable> orderTableList = dao.findAll();
+        Object[][] rowData = dao.getTableData(orderTableList);
         Arrays.stream(rowData)
-                .map(row ->(Object[])row)
                 .forEach(tableModel::addRow);
     }
-
     public JButton getAddOrderButton() {
         return addOrderButton;
     }

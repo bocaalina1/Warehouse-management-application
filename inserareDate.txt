@@ -1,0 +1,12 @@
+
+use assigment;
+INSERT INTO client (idClient, name, address, cellphone, email) VALUES
+(1, 'Ana', 'Strada Florilor 10', '0712345678', 'ana@outlook.com'),
+(2, 'Ion', 'Bulevardul Unirii 15', '0723456789', 'ion@gmail.com'),
+(3, 'Nicusor', 'Calea Victoriei 20', '0734567890', 'nicusor@yahoo.com');
+
+--
+INSERT INTO product (idProduct, productName, productPrice, cuantity) VALUES
+(1, 'Ciocolata cu menta', 5.50, 100),
+(2, 'Inghetata de vanilie', 7.00, 50),
+(3, 'Prajitura cu mere', 4.00, 75);

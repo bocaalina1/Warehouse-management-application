@@ -1,6 +1,7 @@
 package GUI;
 
 import DataAccess.Utils;
+import Model.Bill;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

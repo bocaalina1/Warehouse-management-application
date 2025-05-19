@@ -1,0 +1,10 @@
+use assigment;
+Create table Log
+    (
+        id int primary key ,
+        clientName varchar(40),
+        productName varchar(40),
+        cuantity int,
+        totalPrice float,
+        date date
+);

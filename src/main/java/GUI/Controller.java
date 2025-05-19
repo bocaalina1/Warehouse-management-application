@@ -12,8 +12,14 @@ import Model.Bill;
 import Model.Client;
 import Model.OrderTable;
 import Model.Product;
+import com.itextpdf.text.*;
+import com.itextpdf.text.pdf.PdfWriter;
 
 import javax.swing.*;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.lang.annotation.Documented;
 
 /**
  * This class is the "Brain" of the GUI
@@ -31,6 +37,7 @@ public class Controller {
     private ClientBLL clientBLL;
     private OrderTableBLL orderTableBLL;
     private BillBLL billBLL;
+
 
     /**
      * Constructor
@@ -54,7 +61,7 @@ public class Controller {
      * the ClientView panel
      */
     private void openClientListTable() {
-        this.clientView = new ClientView();
+        this.clientView = new ClientView(new ClientDAO());
         view.setContentPanel(clientView);
 
         clientView.getAddButton().addActionListener(e -> helperAddClient());
@@ -67,7 +74,7 @@ public class Controller {
      * the ProductView panel
      */
     private void openProductViewTable() {
-        this.productView = new ProductView();
+        this.productView = new ProductView( new ProductDAO());
        view.setContentPanel(productView);
 
        productView.getAddButton().addActionListener(e->helperAddProduct());
@@ -80,7 +87,7 @@ public class Controller {
      * the OrderView panel
      */
     private void openOrderViewTable() {
-        this.orderTableView = new OrderTableView();
+        this.orderTableView = new OrderTableView(new OrderDAO());
         view.setContentPanel(orderTableView);
 
         orderTableView.getAddOrderButton().addActionListener(e->helperAddOrder());
@@ -457,7 +464,65 @@ public class Controller {
      * downloads a specific bill
      */
     private void helperDonwload(){
+        int selectedRow = billView.getBillTable().getSelectedRow();
+        if(selectedRow == -1)
+        {
+            JOptionPane.showMessageDialog(view, "Please select a Bill");
+            return;
+        }
+        try {
+            int orderID = Integer.parseInt(billView.getBillTable().getValueAt(selectedRow, 0).toString());
+            String clientName = billView.getBillTable().getValueAt(selectedRow, 1).toString();
+            String productName = billView.getBillTable().getValueAt(selectedRow, 2).toString();
+            int cuantity = Integer.parseInt(billView.getBillTable().getValueAt(selectedRow, 3).toString());
+            float totalPrice = Float.parseFloat(billView.getBillTable().getValueAt(selectedRow, 4).toString());
+            String data = billView.getBillTable().getValueAt(selectedRow, 5).toString();
 
+            Document document = new Document();
+            PdfWriter.getInstance(document, new FileOutputStream("generatedBills/bill_" + orderID + ".pdf"));
+            document.open();
+
+            Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 20, BaseColor.BLACK);
+            Font labelFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14, BaseColor.DARK_GRAY);
+            Font valueFont = FontFactory.getFont(FontFactory.HELVETICA, 14, BaseColor.BLACK);
+
+            Paragraph title = new Paragraph("BILL", titleFont);
+            title.setAlignment(Element.ALIGN_CENTER);
+            title.setSpacingAfter(20f);
+            document.add(title);
+
+            document.add(createLabeledParagraph("Order ID:", String.valueOf(orderID), labelFont, valueFont));
+            document.add(createLabeledParagraph("Client Name:", clientName, labelFont, valueFont));
+            document.add(createLabeledParagraph("Product Name:", productName, labelFont, valueFont));
+            document.add(createLabeledParagraph("Quantity:", String.valueOf(cuantity), labelFont, valueFont));
+            document.add(createLabeledParagraph("Total Price:", String.format("%.2f", totalPrice), labelFont, valueFont));
+            document.add(createLabeledParagraph("Order Date:", data, labelFont, valueFont));
+
+            document.close();
+            JOptionPane.showMessageDialog(view, "Bill pdf saved successfully.");
+        }catch (FileNotFoundException | DocumentException ex)
+        {
+            JOptionPane.showMessageDialog(view, "Error while making pdf");
+        }
+
+    }
+
+    /**
+     * Helps generating a paragraph
+     * @param label
+     * @param value
+     * @param labelFont
+     * @param valueFont
+     * @return
+     */
+    private Paragraph createLabeledParagraph(String label, String value, Font labelFont, Font valueFont) {
+        Chunk labelChunk = new Chunk(label + " ", labelFont);
+        Chunk valueChunk = new Chunk(value, valueFont);
+        Paragraph paragraph = new Paragraph();
+        paragraph.add(labelChunk);
+        paragraph.add(valueChunk);
+        paragraph.setSpacingAfter(10f);
+        return paragraph;
     }
 
     /**

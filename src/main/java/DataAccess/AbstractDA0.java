@@ -380,4 +380,43 @@ public class AbstractDA0<T> {
         }
         return true;
     }
+
+    /**
+     * Gets the table header
+     * @return colomn name as a String[]
+     */
+    public String[] getHeaders()
+    {
+        return Arrays.stream(clazz.getDeclaredFields())
+                .map(Field::getName)
+                .toArray(String[]::new);
+    }
+
+    /**
+     * Gets the table data
+     * @return
+     */
+    public Object[][] getTableData(List<T> objects)
+    {
+        if(objects == null || objects.size() == 0)
+            return new Object[0][];
+
+        Field[] fields = clazz.getDeclaredFields();
+        Object[][] data = new Object[objects.size()][fields.length];
+        for(int i = 0; i < objects.size(); i++)
+        {
+            T object = objects.get(i);
+            for(int j = 0; j < fields.length; j++)
+            {
+                fields[j].setAccessible(true);
+                try{
+                    data[i][j] = fields[j].get(object);
+                }catch (IllegalAccessException e) {
+                    e.printStackTrace();
+                }
+            }
+
+        }
+        return data;
+    }
 }
